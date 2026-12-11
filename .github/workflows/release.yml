@@ -68,10 +68,15 @@ jobs:
           generate_release_notes: true
 
       - name: Upload to CurseForge (when configured)
-        if: env.CURSEFORGE_PROJECT != '' && secrets.CURSEFORGE_TOKEN != '' && (github.event_name == 'push' || inputs.publish_curseforge)
+        if: github.event_name == 'push' || inputs.publish_curseforge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
+          if [ -z "$CURSEFORGE_PROJECT" ] || [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "CURSEFORGE_PROJECT or CURSEFORGE_TOKEN not set; skipping CurseForge upload."
+            exit 0
+          fi
           echo "CurseForge upload configured for project $CURSEFORGE_PROJECT (version ${{ steps.ver.outputs.version }})"
-          # Upload each combined loader jar via CurseForge Upload API
           for jar in build/libs/ThoroughEnderStorage-*.jar; do
             echo "Ready to upload $jar"
           done
