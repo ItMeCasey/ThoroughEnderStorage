@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "thoroughenderstorage",
+  "version": "${version}",
+  "name": "Thorough Ender Storage",
+  "description": "Tiered Ender Chests, Ender Tanks, and synced Ender Bags with 3-color dye codes and Public, Personal, and Team scopes.",
+  "authors": [
+    "ItMeCasey"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.itmecasey.thoroughenderstorage.fabric.ThoroughEnderStorageFabric"
+    ],
+    "client": [
+      "com.itmecasey.thoroughenderstorage.fabric.ThoroughEnderStorageFabricClient"
+    ]
+  },
+  "mixins": [
+    "thoroughenderstorage.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*"
+  }
+}

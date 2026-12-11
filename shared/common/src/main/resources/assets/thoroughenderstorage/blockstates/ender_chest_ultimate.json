@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thoroughenderstorage:block/ender_chest_ultimate"
+    },
+    "facing=east": {
+      "model": "thoroughenderstorage:block/ender_chest_ultimate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thoroughenderstorage:block/ender_chest_ultimate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thoroughenderstorage:block/ender_chest_ultimate",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thoroughenderstorage:ender_chest_basic",
+    "thoroughenderstorage:ender_chest_reinforced",
+    "thoroughenderstorage:ender_chest_advanced",
+    "thoroughenderstorage:ender_chest_elite",
+    "thoroughenderstorage:ender_chest_ultimate",
+    "thoroughenderstorage:ender_tank_basic",
+    "thoroughenderstorage:ender_tank_reinforced",
+    "thoroughenderstorage:ender_tank_advanced",
+    "thoroughenderstorage:ender_tank_elite",
+    "thoroughenderstorage:ender_tank_ultimate"
+  ]
+}

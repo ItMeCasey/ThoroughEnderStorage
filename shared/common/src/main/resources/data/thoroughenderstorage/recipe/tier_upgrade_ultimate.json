@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "AEA",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "thoroughenderstorage:tier_upgrade_ultimate",
+    "count": 1
+  }
+}

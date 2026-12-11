@@ -1,0 +1,34 @@
+package com.itmecasey.thoroughenderstorage.v1_21_1;
+
+import com.itmecasey.thoroughenderstorage.client.GuiDrawer;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+
+public final class GuiDrawer1211 implements GuiDrawer {
+    private final GuiGraphics g;
+
+    public GuiDrawer1211(GuiGraphics g) {
+        this.g = g;
+    }
+
+    @Override
+    public void fill(int x1, int y1, int x2, int y2, int color) {
+        g.fill(x1, y1, x2, y2, color);
+    }
+
+    @Override
+    public void fillGradient(int x1, int y1, int x2, int y2, int colorTop, int colorBottom) {
+        g.fillGradient(x1, y1, x2, y2, colorTop, colorBottom);
+    }
+
+    @Override
+    public void drawString(Font font, Component text, int x, int y, int color, boolean shadow) {
+        g.drawString(font, text, x, y, color, shadow);
+    }
+
+    @Override
+    public void drawCenteredString(Font font, Component text, int centerX, int y, int color) {
+        g.drawCenteredString(font, text, centerX, y, color);
+    }
+}

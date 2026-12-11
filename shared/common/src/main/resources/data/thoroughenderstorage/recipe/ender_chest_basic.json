@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BWB",
+    "OCO",
+    "BEB"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "W": "minecraft:white_wool",
+    "O": "minecraft:obsidian",
+    "C": "minecraft:chest",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "thoroughenderstorage:ender_chest_basic",
+    "count": 1
+  }
+}

@@ -1,0 +1,287 @@
+<!doctype html>
+<!--
+  Renders Thorough Ender Storage branding assets. Picked by URL hash, e.g. banners.html#banner.
+  branding/source/render_banners.py screenshots every asset with headless Chrome.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg0: #0f0e1a; --bg1: #1a1830; --edge: #2e2a46;
+    --cyan-hi: #b4f6ff; --cyan: #2ec4d6; --cyan-lo: #1b7f95;
+    --purple: #a855f7; --gold: #f2b33d;
+    --text: #f4f2ff; --muted: #a9a4c8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg0); overflow: hidden; }
+  body { font-family: "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); }
+  .stage {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 18% 40%, rgba(46,196,214,.18), transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(168,85,247,.14), transparent 50%),
+      linear-gradient(160deg, var(--bg1), var(--bg0));
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .stage > * { position: relative; }
+  canvas { image-rendering: pixelated; display: block; }
+  .icon { image-rendering: pixelated; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+  .tag { font-size: 22px; color: var(--muted); letter-spacing: .3px; }
+  .tag b { color: var(--text); font-weight: 600; }
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    font-size: 15px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--edge);
+    background: rgba(255,255,255,.04); color: var(--muted);
+  }
+  .pill.on { color: var(--bg0); background: var(--cyan); border-color: var(--cyan); font-weight: 700; }
+  .shot {
+    border-radius: 8px; overflow: hidden; border: 2px solid #3a3360;
+    box-shadow: 0 18px 42px rgba(0,0,0,.55); background: #0b0a14;
+  }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: rgba(16, 14, 28, .92); border: 2px solid #3a3360;
+    border-radius: 10px; padding: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  }
+  .card .shot { flex: 1; min-height: 0; }
+  .cap { font-size: 21px; color: var(--muted); }
+  .cap b { display: block; font-size: 25px; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+  .swatches { display: inline-flex; gap: 6px; align-items: center; }
+  .sw { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const FONT = {
+  A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  B:["####.","#...#","#...#","####.","#...#","#...#","####."],
+  C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+  D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+  E:["#####","#....","#....","####.","#....","#....","#####"],
+  F:["#####","#....","#....","####.","#....","#....","#...."],
+  G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+  H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+  I:["###",".#.",".#.",".#.",".#.",".#.","###"],
+  J:["..###","...#.","...#.","...#.","#..#.","#..#.",".##.."],
+  K:["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"],
+  L:["#....","#....","#....","#....","#....","#....","#####"],
+  M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+  N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  P:["####.","#...#","#...#","####.","#....","#....","#...."],
+  Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],
+  R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  S:[".####","#....","#....",".###.","....#","....#","####."],
+  T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  V:["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  W:["#...#","#...#","#...#","#.#.#","#.#.#","##.##","#...#"],
+  X:["#...#","#...#",".#.#.","..#..",".#.#.","#...#","#...#"],
+  Y:["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."],
+  Z:["#####","....#","...#.","..#..",".#...","#....","#####"],
+  " ":["...","...","...","...","...","...","..."],
+  "&":[".##..","#..#.","#.#..",".##..","#.#.#","#..#.",".##.#"],
+  "-":[".....",".....",".....","#####",".....",".....","....."]
+};
+
+function drawPixelTitle(text, pxSize, topCol = "#b4f6ff", midCol = "#2ec4d6", botCol = "#1b7f95") {
+  const upper = text.toUpperCase();
+  const cols = [];
+  for (let i = 0; i < upper.length; i++) {
+    const g = FONT[upper[i]] || FONT[" "];
+    const w = g[0].length;
+    for (let x = 0; x < w; x++) {
+      const col = [];
+      for (let y = 0; y < 7; y++) col.push(g[y][x] === "#");
+      cols.push(col);
+    }
+    if (i < upper.length - 1) cols.push([false,false,false,false,false,false,false]);
+  }
+  const c = document.createElement("canvas");
+  c.width = cols.length * pxSize;
+  c.height = 7 * pxSize + Math.max(2, Math.floor(pxSize * 0.6));
+  const ctx = c.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 7 * pxSize);
+  grad.addColorStop(0, topCol);
+  grad.addColorStop(0.5, midCol);
+  grad.addColorStop(1, botCol);
+  for (let x = 0; x < cols.length; x++) {
+    for (let y = 0; y < 7; y++) {
+      if (!cols[x][y]) continue;
+      ctx.fillStyle = "rgba(0,0,0,.55)";
+      ctx.fillRect(x * pxSize, (y + 0.5) * pxSize, pxSize, pxSize);
+      ctx.fillStyle = grad;
+      ctx.fillRect(x * pxSize, y * pxSize, pxSize, pxSize);
+    }
+  }
+  return c;
+}
+
+const root = document.getElementById("root");
+const asset = (location.hash || "#banner").slice(1);
+
+function makeStage(w, h) {
+  const s = document.createElement("div");
+  s.className = "stage";
+  s.style.width = w + "px";
+  s.style.height = h + "px";
+  root.appendChild(s);
+  return s;
+}
+
+if (asset === "banner") {
+  const s = makeStage(800, 150);
+  s.style.display = "flex";
+  s.style.alignItems = "center";
+  s.style.gap = "24px";
+  s.style.padding = "0 30px";
+  s.innerHTML = `<img class="icon" src="../icon/icon_128.png" width="98" height="98">`;
+  const col = document.createElement("div");
+  col.style.display = "flex";
+  col.style.flexDirection = "column";
+  col.style.gap = "10px";
+  col.appendChild(drawPixelTitle("THOROUGH ENDER STORAGE", 4));
+  const tag = document.createElement("div");
+  tag.className = "tag";
+  tag.innerHTML = `<b>Tiered Ender Chests, Any-Fluid Ender Tanks &amp; Auto-Pickup Bags</b>`;
+  col.appendChild(tag);
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = `
+    <span class="pill on">1.21.1 – 26.3</span>
+    <span class="pill">Fabric</span>
+    <span class="pill">Forge</span>
+    <span class="pill">NeoForge</span>
+    <span class="swatches"><span class="sw" style="background:#2ec4d6"></span><span class="sw" style="background:#a855f7"></span><span class="sw" style="background:#f2b33d"></span></span>
+  `;
+  col.appendChild(meta);
+  s.appendChild(col);
+} else if (asset === "social") {
+  const s = makeStage(1280, 640);
+  s.style.display = "grid";
+  s.style.gridTemplateColumns = "1.05fr 1fr";
+  s.style.gap = "36px";
+  s.style.padding = "48px 54px";
+  s.style.alignItems = "center";
+
+  const left = document.createElement("div");
+  left.style.display = "flex";
+  left.style.flexDirection = "column";
+  left.style.gap = "20px";
+  const head = document.createElement("div");
+  head.style.display = "flex";
+  head.style.alignItems = "center";
+  head.style.gap = "20px";
+  head.innerHTML = `<img class="icon" src="../icon/icon_128.png" width="96" height="96">`;
+  const titles = document.createElement("div");
+  titles.style.display = "flex";
+  titles.style.flexDirection = "column";
+  titles.style.gap = "8px";
+  titles.appendChild(drawPixelTitle("THOROUGH", 5));
+  titles.appendChild(drawPixelTitle("ENDER STORAGE", 5));
+  head.appendChild(titles);
+  left.appendChild(head);
+
+  const p = document.createElement("div");
+  p.className = "tag";
+  p.style.fontSize = "26px";
+  p.style.lineHeight = "1.4";
+  p.innerHTML = `<b>5 upgradeable tiers</b> of color-coded Ender Chests, any-fluid Ender Tanks, and synced Auto-Pickup Ender Bags with Public, Personal &amp; Team scopes.`;
+  left.appendChild(p);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = `
+    <span class="pill on" style="font-size:18px;padding:7px 16px;">MC 1.21.1 – 26.3</span>
+    <span class="pill" style="font-size:18px;padding:7px 16px;">Fabric</span>
+    <span class="pill" style="font-size:18px;padding:7px 16px;">Forge</span>
+    <span class="pill" style="font-size:18px;padding:7px 16px;">NeoForge</span>
+  `;
+  left.appendChild(meta);
+  s.appendChild(left);
+
+  const right = document.createElement("div");
+  right.className = "shot";
+  right.style.height = "520px";
+  right.innerHTML = `<img src="shots/tes_chests_and_tanks.png">`;
+  s.appendChild(right);
+} else if (asset === "features") {
+  const s = makeStage(1920, 1080);
+  s.style.display = "flex";
+  s.style.flexDirection = "column";
+  s.style.padding = "42px 54px";
+  s.style.gap = "28px";
+
+  const top = document.createElement("div");
+  top.style.display = "flex";
+  top.style.alignItems = "center";
+  top.style.gap = "24px";
+  top.innerHTML = `<img class="icon" src="../icon/icon_128.png" width="84" height="84">`;
+  const tb = document.createElement("div");
+  tb.style.display = "flex";
+  tb.style.flexDirection = "column";
+  tb.style.gap = "6px";
+  tb.appendChild(drawPixelTitle("THOROUGH ENDER STORAGE", 5));
+  const sub = document.createElement("div");
+  sub.className = "tag";
+  sub.style.fontSize = "25px";
+  sub.innerHTML = `<b>In-Game Showcase</b> &mdash; Tiered Chests, Any-Fluid Tanks, Scrollable GUIs &amp; Auto-Pickup Bags`;
+  tb.appendChild(sub);
+  top.appendChild(tb);
+  s.appendChild(top);
+
+  const grid = document.createElement("div");
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "minmax(0, 1fr) minmax(0, 1fr)";
+  grid.style.gridTemplateRows = "minmax(0, 1fr) minmax(0, 1fr)";
+  grid.style.gap = "20px";
+  grid.style.flex = "1";
+  grid.style.minHeight = "0";
+
+  const items = [
+    ["shots/tes_chests_and_tanks.png", "5 Tiered Chests & Any-Fluid Tanks", "Basic through Ultimate capacities with 3-color frequency codes."],
+    ["shots/tes_gui_chest.png", "Scrollable Dark-Glass Chest UI", "Up to 162 slots with smooth scrollbar and Barely Sorts compatibility."],
+    ["shots/tes_tanks_closeup.png", "Real Fluid Rendering", "Tanks accept any vanilla or modded fluid with live level rendering."],
+    ["shots/tes_gui_bag_settings.png", "Synced Bags & Auto-Pickup", "Link a bag to any chest and toggle Auto-Pickup on the go."]
+  ];
+  for (const [src, title, desc] of items) {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.style.minHeight = "0";
+    c.style.overflow = "hidden";
+    c.innerHTML = `
+      <div class="shot"><img src="${src}" style="object-fit:contain;"></div>
+      <div class="cap"><b>${title}</b>${desc}</div>
+    `;
+    grid.appendChild(c);
+  }
+  s.appendChild(grid);
+} else if (asset.startsWith("h_")) {
+  const labels = {
+    h_features: "FEATURES",
+    h_tiers: "TIERS & UPGRADES",
+    h_controls: "BAGS & CONTROLS",
+    h_compat: "COMPATIBILITY",
+    h_faq: "FAQ"
+  };
+  const s = makeStage(800, 46);
+  s.style.display = "flex";
+  s.style.alignItems = "center";
+  s.style.gap = "14px";
+  s.style.padding = "0 18px";
+  s.style.borderLeft = "4px solid var(--cyan)";
+  s.appendChild(drawPixelTitle(labels[asset] || asset.slice(2).toUpperCase(), 3));
+}
+</script>
+</body>
+</html>

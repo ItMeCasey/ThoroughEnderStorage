@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21 (1.21.1)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Java 25 (26.x)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests & build combined universal JARs
+        run: ./gradlew :core:test buildCombinedJars --no-daemon
+
+      - name: Upload combined JAR artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThoroughEnderStorage-combined-jars
+          path: build/libs/ThoroughEnderStorage-*.jar
+          if-no-files-found: error

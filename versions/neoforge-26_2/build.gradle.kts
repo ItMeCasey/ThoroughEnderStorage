@@ -1,0 +1,47 @@
+plugins {
+    id("net.neoforged.moddev") version "2.0.150"
+}
+
+neoForge {
+    version = property("mc_26_2_neoforge") as String
+
+    runs {
+        create("client") {
+            client()
+            programArguments.addAll("--width", "1280", "--height", "720")
+        }
+    }
+
+    mods {
+        create("thoroughenderstorage") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDirs(
+            rootProject.file("core/src/main/java"),
+            rootProject.file("shared/common/src/main/java"),
+            rootProject.file("shared/neoforge/src/main/java"),
+            rootProject.file("shared/neoforge_26_x/src/main/java"),
+            rootProject.file("shared/v26_x/src/main/java")
+        )
+        resources.srcDirs(
+            rootProject.file("shared/common/src/main/resources"),
+            rootProject.file("shared/neoforge/src/main/resources"),
+            rootProject.file("shared/v26_x/src/main/resources")
+        )
+    }
+}
+
+tasks.processResources {
+    inputs.property("version", project.version)
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand("version" to project.version)
+    }
+}
+
+dependencies {
+}

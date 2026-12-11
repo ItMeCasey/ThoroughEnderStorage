@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "LEL",
+    "LLL"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "W": "minecraft:white_wool",
+    "L": "minecraft:leather",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "thoroughenderstorage:ender_bag_basic",
+    "count": 1
+  }
+}

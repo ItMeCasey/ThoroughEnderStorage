@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thoroughenderstorage:item/ender_bag_reinforced",
+    "layer1": "thoroughenderstorage:item/ender_bag_band_0",
+    "layer2": "thoroughenderstorage:item/ender_bag_band_1",
+    "layer3": "thoroughenderstorage:item/ender_bag_band_2"
+  }
+}

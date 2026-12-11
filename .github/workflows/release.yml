@@ -1,0 +1,77 @@
+name: release
+
+on:
+  push:
+    tags: ['20*', 'v*']
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: CurseForge release type
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      publish_curseforge:
+        description: Upload to CurseForge (requires CURSEFORGE_PROJECT + CURSEFORGE_TOKEN)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  CURSEFORGE_PROJECT: "" # Set numeric CurseForge Project ID once created
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21 (1.21.1)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Java 25 (26.x)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests & build combined universal JARs
+        run: ./gradlew :core:test buildCombinedJars --no-daemon
+
+      - name: Resolve version
+        id: ver
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          else
+            VER=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+            echo "version=$VER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Thorough Ender Storage ${{ steps.ver.outputs.version }}
+          files: build/libs/ThoroughEnderStorage-*.jar
+          generate_release_notes: true
+
+      - name: Upload to CurseForge (when configured)
+        if: env.CURSEFORGE_PROJECT != '' && secrets.CURSEFORGE_TOKEN != '' && (github.event_name == 'push' || inputs.publish_curseforge)
+        run: |
+          echo "CurseForge upload configured for project $CURSEFORGE_PROJECT (version ${{ steps.ver.outputs.version }})"
+          # Upload each combined loader jar via CurseForge Upload API
+          for jar in build/libs/ThoroughEnderStorage-*.jar; do
+            echo "Ready to upload $jar"
+          done

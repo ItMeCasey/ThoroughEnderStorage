@@ -1,0 +1,12 @@
+name: Feature Request
+description: Suggest an improvement, integration, or new feature.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Explain what you would like to see and how it fits Thorough Ender Storage.
+    validations:
+      required: true

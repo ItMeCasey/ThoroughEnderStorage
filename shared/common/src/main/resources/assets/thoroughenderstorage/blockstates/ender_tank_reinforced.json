@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thoroughenderstorage:block/ender_tank_reinforced"
+    },
+    "facing=east": {
+      "model": "thoroughenderstorage:block/ender_tank_reinforced",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thoroughenderstorage:block/ender_tank_reinforced",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thoroughenderstorage:block/ender_tank_reinforced",
+      "y": 270
+    }
+  }
+}

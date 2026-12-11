@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BWB",
+    "OGO",
+    "BEB"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "W": "minecraft:white_wool",
+    "O": "minecraft:obsidian",
+    "G": "minecraft:glass",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "thoroughenderstorage:ender_tank_basic",
+    "count": 1
+  }
+}

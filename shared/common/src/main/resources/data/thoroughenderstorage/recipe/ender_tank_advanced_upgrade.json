@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "thoroughenderstorage:ender_tank_reinforced",
+    "thoroughenderstorage:tier_upgrade_advanced"
+  ],
+  "result": {
+    "id": "thoroughenderstorage:ender_tank_advanced",
+    "count": 1
+  }
+}

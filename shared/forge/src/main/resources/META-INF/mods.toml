@@ -1,0 +1,11 @@
+modLoader="javafml"
+loaderVersion="[52,)"
+license="MIT"
+
+[[mods]]
+modId="thoroughenderstorage"
+version="${version}"
+displayName="Thorough Ender Storage"
+displayURL="https://itmecasey.com/wiki/thoroughenderstorage/"
+authors="ItMeCasey"
+description='''Tiered Ender Chests, Ender Tanks, and synced Ender Bags with 3-color dye codes and Public, Personal, and Team scopes.'''

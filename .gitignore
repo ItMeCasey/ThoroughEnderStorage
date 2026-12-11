@@ -1,0 +1,12 @@
+.gradle/
+build/
+bin/
+**/bin/
+versions/*/build/
+core/build/
+run/
+**/run/
+dist/
+.idea/
+.vscode/
+*.iml
