@@ -16,7 +16,7 @@ on:
         default: true
 
 env:
-  CURSEFORGE_PROJECT: '' # Set numeric CurseForge Project ID once created
+  CURSEFORGE_PROJECT: '1867394'
 
 permissions:
   contents: write

@@ -6,7 +6,7 @@ Everything you need to fill in the CurseForge project form. Files are in `brandi
 
 | Field | CurseForge |
 |---|---|
-| Project ID | TBD (set `CURSEFORGE_PROJECT` in `.github/workflows/release.yml` once created) |
+| Project ID | 1867394 |
 | Name | Thorough Ender Storage |
 | Slug / URL | `thoroughenderstorage` |
 | Icon / logo | `icon/icon_512.png` (square, 512x512) |
