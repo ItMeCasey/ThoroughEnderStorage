@@ -30,11 +30,11 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run unit tests & build combined universal JARs
-        run: ./gradlew :core:test buildCombinedJars --no-daemon
+        run: ./gradlew :core:test buildReleaseJars --no-daemon
 
-      - name: Upload combined JAR artifacts
+      - name: Upload release JARs artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ThoroughEnderStorage-combined-jars
-          path: build/libs/ThoroughEnderStorage-*.jar
+          path: build/release/*.jar
           if-no-files-found: error

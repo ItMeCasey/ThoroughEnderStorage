@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Combined JARs
+    name: Build release JARs
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.ver.outputs.version }}
@@ -55,63 +55,35 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Test & Build Combined JARs
+      - name: Test & Build release JARs
         run: |
           chmod +x gradlew
-          ./gradlew :core:test buildCombinedJars --console=plain --no-daemon
+          ./gradlew :core:test buildReleaseJars --console=plain --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: tes-release-jars
-          path: build/libs/ThoroughEnderStorage-*.jar
+          path: build/release/*.jar
           if-no-files-found: error
 
   publish-curseforge:
-    name: Publish ${{ matrix.name }} to CurseForge
+    name: Publish to CurseForge
     needs: build
     if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 1
-      matrix:
-        include:
-          - loader: fabric
-            name: Fabric
-          - loader: neoforge
-            name: NeoForge
-          - loader: forge
-            name: Forge
     steps:
       - uses: actions/checkout@v4
-        if: env.CURSEFORGE_PROJECT != ''
 
       - uses: actions/download-artifact@v4
-        if: env.CURSEFORGE_PROJECT != ''
         with:
           name: tes-release-jars
           path: dist
 
-      - name: Upload ${{ matrix.name }} JAR to CurseForge
-        if: env.CURSEFORGE_PROJECT != ''
-        uses: Kir-Antipov/mc-publish@v3.3
-        with:
-          curseforge-id: ${{ env.CURSEFORGE_PROJECT }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: dist/ThoroughEnderStorage-${{ matrix.loader }}-*.jar
-          name: Thorough Ender Storage ${{ needs.build.outputs.version }} (${{ matrix.name }} 1.21.1 & 26.1.2–26.3)
-          version: ${{ needs.build.outputs.version }}-${{ matrix.loader }}
-          version-type: ${{ inputs.release_type || 'release' }}
-          loaders: ${{ matrix.loader }}
-          game-versions: |
-            1.21.1
-            26.1.2
-            26.2
-            26.3
-          java: |
-            21
-            25
-          changelog-file: CHANGELOG.md
-          fail-mode: fail
+      - name: Upload every jar to CurseForge
+        env:
+          CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          RELEASE_TYPE: ${{ inputs.release_type || 'release' }}
+        run: python3 scripts/publish_curseforge.py dist
 
   github-release:
     name: GitHub Release
@@ -131,6 +103,5 @@ jobs:
           tag_name: ${{ github.event_name == 'push' && github.ref_name || needs.build.outputs.version }}
           name: Thorough Ender Storage ${{ needs.build.outputs.version }}
           body: |
-            Thorough Ender Storage ${{ needs.build.outputs.version }} — combined loader JARs for Minecraft 1.21.1, 26.1.2, 26.2, and 26.3.
-            Pick the JAR matching your mod loader (`fabric`, `neoforge`, or `forge`).
-          files: dist/ThoroughEnderStorage-*.jar
+            One jar for each mod loader and Minecraft version: pick the one that matches yours.
+          files: dist/*.jar
