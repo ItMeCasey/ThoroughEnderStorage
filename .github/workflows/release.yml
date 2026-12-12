@@ -9,7 +9,7 @@ on:
         description: 'CurseForge release type'
         type: choice
         options: [release, beta, alpha]
-        default: release
+        default: beta
       publish:
         description: 'Upload to CurseForge and create GitHub Release'
         type: boolean
@@ -82,7 +82,7 @@ jobs:
       - name: Upload every jar to CurseForge
         env:
           CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          RELEASE_TYPE: ${{ inputs.release_type || 'release' }}
+          RELEASE_TYPE: ${{ inputs.release_type || 'beta' }}
         run: python3 scripts/publish_curseforge.py dist
 
   github-release:
