@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.2
+
+- Fixed: on Minecraft 26.3, left click did not work on the Ender Chest scrollbar or in the storage configuration screen. Minecraft 26.3 numbers the mouse buttons 1 (left), 2 (middle) and 3 (right).
+
 ## 2026.12.1
 - Initial release of **Thorough Ender Storage** for Fabric, Forge, and NeoForge (`1.21.1`, `26.1.2`, `26.2`, `26.3`).
 - 5 upgradeable tiers of Ender Chests (27–162 slots), any-fluid Ender Tanks (16k–256k mB), and synced Ender Bags.

@@ -50,7 +50,7 @@ public class EnderChestScreen26x extends AbstractContainerScreen<EnderChestMenu>
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean isDoubleClick) {
-        if (logic.mouseClicked(this.menu, event.x(), event.y(), event.button(), this.leftPos, this.topPos)) {
+        if (logic.mouseClicked(this.menu, event.x(), event.y(), MouseUi.uiButton(event.button()), this.leftPos, this.topPos)) {
             return true;
         }
         return super.mouseClicked(event, isDoubleClick);

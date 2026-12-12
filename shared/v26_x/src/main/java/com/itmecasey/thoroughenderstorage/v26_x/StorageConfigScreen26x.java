@@ -36,7 +36,7 @@ public class StorageConfigScreen26x extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean isDoubleClick) {
-        if (logic.mouseClicked(event.x(), event.y(), event.button(), this.width, this.height)) {
+        if (logic.mouseClicked(event.x(), event.y(), MouseUi.uiButton(event.button()), this.width, this.height)) {
             return true;
         }
         return super.mouseClicked(event, isDoubleClick);
