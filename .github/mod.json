@@ -1,0 +1,17 @@
+{
+  "id": "thoroughenderstorage",
+  "name": "Thorough Ender Storage",
+  "curseforge": {
+    "project_id": 1867394
+  },
+  "single": {
+    "java": [
+      25,
+      21
+    ],
+    "tasks": [
+      ":core:test",
+      "buildReleaseJars"
+    ]
+  }
+}
