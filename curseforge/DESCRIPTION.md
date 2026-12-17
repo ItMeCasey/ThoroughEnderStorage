@@ -1,5 +1,7 @@
 ![Thorough Ender Storage](https://raw.githubusercontent.com/ItMeCasey/ThoroughEnderStorage/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/znJTRvWX6w) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/thoroughenderstorage/)
+
 **Tiered Ender Chests, any-fluid Ender Tanks, and synced Auto-Pickup Ender Bags with 3-color frequency codes and Public, Personal, and Team scopes.**
 
 Thorough Ender Storage expands vanilla Ender Storage into a 5-tier cross-dimensional item and fluid network. Set a 3-color frequency code, choose **Public**, **Personal**, or **Team** access, upgrade capacities in-place, and link portable Ender Bags to any chest on your network.
