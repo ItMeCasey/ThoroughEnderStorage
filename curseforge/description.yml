@@ -1,0 +1,35 @@
+folder: ThoroughEnderStorage
+name: Thorough Ender Storage
+discord: https://discord.gg/znJTRvWX6w
+summary: Ender chests, tanks and bags linked by color code, shared with everyone, your team or just you.
+intro: Set a three-color code and everything with the same code shares its contents, across any distance or dimension.
+sections:
+- header: features
+  title: Features
+  text: '- **Ender chests** in five tiers, from 27 slots to 162.
+
+    - **Ender tanks** that hold any fluid.
+
+    - **Ender bags** that open their chest from anywhere and can pick items up straight into it.
+
+    - **Public, Personal or Team** access.
+
+    - **Upgrade in place** and keep the contents and the code.'
+- header: compat
+  title: Compatibility
+  text: '- Hoppers, pipes and other mods'' item and fluid transfer
+
+    - FTB Teams and vanilla teams
+
+    - Barely Sorts'
+faq:
+- - Do different tiers share contents?
+  - No. Each tier has its own inventory for a given code.
+- - Can I use it in my modpack?
+  - Yes.
+series: ItMeCasey
+related:
+- ThoroughChests
+- TechLights
+- AeroFlux
+wiki: https://itmecasey.com/wiki/thoroughenderstorage/
