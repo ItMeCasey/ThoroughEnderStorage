@@ -154,14 +154,11 @@ if (asset === "banner") {
   const tag = document.createElement("div");
   tag.className = "tag";
   tag.innerHTML = `<b>Tiered Ender Chests, Any-Fluid Ender Tanks &amp; Auto-Pickup Bags</b>`;
+  tag.style.fontSize = "21px";
   col.appendChild(tag);
   const meta = document.createElement("div");
   meta.className = "meta";
   meta.innerHTML = `
-    <span class="pill on">1.21.1 – 26.3</span>
-    <span class="pill">Fabric</span>
-    <span class="pill">Forge</span>
-    <span class="pill">NeoForge</span>
     <span class="swatches"><span class="sw" style="background:#2ec4d6"></span><span class="sw" style="background:#a855f7"></span><span class="sw" style="background:#f2b33d"></span></span>
   `;
   col.appendChild(meta);
@@ -198,16 +195,6 @@ if (asset === "banner") {
   p.style.lineHeight = "1.4";
   p.innerHTML = `<b>5 upgradeable tiers</b> of color-coded Ender Chests, any-fluid Ender Tanks, and synced Auto-Pickup Ender Bags with Public, Personal &amp; Team scopes.`;
   left.appendChild(p);
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.innerHTML = `
-    <span class="pill on" style="font-size:18px;padding:7px 16px;">MC 1.21.1 – 26.3</span>
-    <span class="pill" style="font-size:18px;padding:7px 16px;">Fabric</span>
-    <span class="pill" style="font-size:18px;padding:7px 16px;">Forge</span>
-    <span class="pill" style="font-size:18px;padding:7px 16px;">NeoForge</span>
-  `;
-  left.appendChild(meta);
   s.appendChild(left);
 
   const right = document.createElement("div");
