@@ -1,5 +1,7 @@
 ![Thorough Ender Storage](branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/znJTRvWX6w) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/thoroughenderstorage/)
+
 **Tiered Ender Chests, any-fluid Ender Tanks, and synced Auto-Pickup Ender Bags with 3-color frequency codes and Public, Personal, and Team scopes.**
 
 - **Wiki:** [https://itmecasey.com/wiki/thoroughenderstorage/](https://itmecasey.com/wiki/thoroughenderstorage/)
