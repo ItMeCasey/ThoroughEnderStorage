@@ -20,16 +20,21 @@ pluginManagement {
 
 rootProject.name = "ThoroughEnderStorage"
 
+val onlyTarget = providers.gradleProperty("target").orNull
+fun includeVersion(name: String) {
+    if (onlyTarget == null || onlyTarget == name) include("versions:$name")
+}
+
 include("core")
-include("versions:fabric-1_21_1")
-include("versions:fabric-26_1_2")
-include("versions:fabric-26_2")
-include("versions:fabric-26_3")
-include("versions:neoforge-1_21_1")
-include("versions:neoforge-26_1_2")
-include("versions:neoforge-26_2")
-include("versions:neoforge-26_3")
-include("versions:forge-1_21_1")
-include("versions:forge-26_1_2")
-include("versions:forge-26_2")
-include("versions:forge-26_3")
+includeVersion("fabric-1_21_1")
+includeVersion("fabric-26_1_2")
+includeVersion("fabric-26_2")
+includeVersion("fabric-26_3")
+includeVersion("neoforge-1_21_1")
+includeVersion("neoforge-26_1_2")
+includeVersion("neoforge-26_2")
+includeVersion("neoforge-26_3")
+includeVersion("forge-1_21_1")
+includeVersion("forge-26_1_2")
+includeVersion("forge-26_2")
+includeVersion("forge-26_3")
