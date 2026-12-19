@@ -1,0 +1,78 @@
+{
+  "curseforgeProject": "1867394",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1867394/media",
+  "images": [
+    {
+      "file": "ender_chest_basic.png",
+      "title": "Basic Ender Chest",
+      "description": "Shared storage picked by a three-dye color code. Every chest with the same code and access setting opens the same inventory.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_chest_reinforced.png",
+      "title": "Reinforced Ender Chest",
+      "description": "Shared storage picked by a three-dye color code. Every chest with the same code and access setting opens the same inventory.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_chest_advanced.png",
+      "title": "Advanced Ender Chest",
+      "description": "Shared storage picked by a three-dye color code. Every chest with the same code and access setting opens the same inventory.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_chest_elite.png",
+      "title": "Elite Ender Chest",
+      "description": "Shared storage picked by a three-dye color code. Every chest with the same code and access setting opens the same inventory.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_chest_ultimate.png",
+      "title": "Ultimate Ender Chest",
+      "description": "Shared storage picked by a three-dye color code. Every chest with the same code and access setting opens the same inventory.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_tank_basic.png",
+      "title": "Basic Ender Tank",
+      "description": "Shared fluid storage picked by a three-dye color code. Every tank with the same code and access setting holds the same fluid.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_tank_reinforced.png",
+      "title": "Reinforced Ender Tank",
+      "description": "Shared fluid storage picked by a three-dye color code. Every tank with the same code and access setting holds the same fluid.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_tank_advanced.png",
+      "title": "Advanced Ender Tank",
+      "description": "Shared fluid storage picked by a three-dye color code. Every tank with the same code and access setting holds the same fluid.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_tank_elite.png",
+      "title": "Elite Ender Tank",
+      "description": "Shared fluid storage picked by a three-dye color code. Every tank with the same code and access setting holds the same fluid.",
+      "uploaded": null
+    },
+    {
+      "file": "ender_tank_ultimate.png",
+      "title": "Ultimate Ender Tank",
+      "description": "Shared fluid storage picked by a three-dye color code. Every tank with the same code and access setting holds the same fluid.",
+      "uploaded": null
+    },
+    {
+      "file": "lineup.png",
+      "title": "Five Tiers",
+      "description": "Ender Chests and Ender Tanks each come in Basic, Reinforced, Advanced, Elite and Ultimate.",
+      "uploaded": null
+    },
+    {
+      "file": "items.png",
+      "title": "Thorough Ender Storage items",
+      "description": "",
+      "uploaded": null
+    }
+  ]
+}
