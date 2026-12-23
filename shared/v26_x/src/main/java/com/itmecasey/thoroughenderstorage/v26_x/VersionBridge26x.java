@@ -75,12 +75,12 @@ public final class VersionBridge26x implements VersionBridge {
 
     @Override
     public void openConfigScreen(BlockPos pos, StorageScope scope, String ownerName, ColorCode code, boolean isTank) {
-        openScreenSafe(new StorageConfigScreen26x(pos, scope, ownerName, code));
+        openScreenSafe(ClientScreens26x.storageConfig(pos, scope, ownerName, code));
     }
 
     @Override
     public void openBagSettingsScreen(boolean autoPickup, StorageScope scope, String ownerName, ColorCode code) {
-        openScreenSafe(new BagSettingsScreen26x(autoPickup, scope, ownerName, code));
+        openScreenSafe(ClientScreens26x.bagSettings(autoPickup, scope, ownerName, code));
     }
 
     private static void openScreenSafe(net.minecraft.client.gui.screens.Screen screen) {
@@ -205,7 +205,7 @@ public final class VersionBridge26x implements VersionBridge {
 
     @Override
     public Button createStyledButton(int x, int y, int w, int h, Component label, boolean hamburger, Runnable onPress) {
-        return new StyledButton26x(x, y, w, h, label, hamburger, onPress);
+        return ClientScreens26x.styledButton(x, y, w, h, label, hamburger, onPress);
     }
 
     private static final class SavedData26x extends EnderStorageSavedData {

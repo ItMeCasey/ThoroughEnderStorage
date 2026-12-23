@@ -59,12 +59,12 @@ public final class VersionBridge1211 implements VersionBridge {
 
     @Override
     public void openConfigScreen(BlockPos pos, StorageScope scope, String ownerName, ColorCode code, boolean isTank) {
-        Minecraft.getInstance().setScreen(new StorageConfigScreen1211(pos, scope, ownerName, code));
+        Minecraft.getInstance().setScreen(ClientScreens1211.storageConfig(pos, scope, ownerName, code));
     }
 
     @Override
     public void openBagSettingsScreen(boolean autoPickup, StorageScope scope, String ownerName, ColorCode code) {
-        Minecraft.getInstance().setScreen(new BagSettingsScreen1211(autoPickup, scope, ownerName, code));
+        Minecraft.getInstance().setScreen(ClientScreens1211.bagSettings(autoPickup, scope, ownerName, code));
     }
 
     @Override
@@ -174,7 +174,7 @@ public final class VersionBridge1211 implements VersionBridge {
 
     @Override
     public Button createStyledButton(int x, int y, int w, int h, Component label, boolean hamburger, Runnable onPress) {
-        return new StyledButton1211(x, y, w, h, label, hamburger, onPress);
+        return ClientScreens1211.styledButton(x, y, w, h, label, hamburger, onPress);
     }
 
     private static final class SavedData1211 extends EnderStorageSavedData {

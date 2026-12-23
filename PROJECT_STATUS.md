@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-12
-Summary: 2026.12.2 is released with one jar per loader and Minecraft version.
+Updated: 2026-12-23
+Summary: Forge dedicated server crash is fixed in source for Forge 2026.12.3, not yet released.
 Spend: none
 
 ## Released
@@ -12,3 +12,7 @@ Spend: none
 
 ## Fabric packaging
 - [x] One release jar per loader and Minecraft version; loads to the title screen on every build, released as 2026.12.2 (w:3)
+
+## Forge 2026.12.3 server startup
+- [x] Forge dedicated server crash fixed; the Forge development server starts on every changed build (w:3)
+- [ ] Release Forge 2026.12.3, waiting for Casey's OK (w:2)
