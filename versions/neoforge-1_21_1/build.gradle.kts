@@ -38,6 +38,10 @@ sourceSets {
 
 tasks.processResources {
     inputs.property("version", project.version)
+    // 1.21.1 writes recipe ingredients as objects: its own copies in shared/v1_21_1 replace the common ones
+    filesMatching("data/thoroughenderstorage/recipe/*.json") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
     filesMatching("META-INF/neoforge.mods.toml") {
         expand("version" to project.version)
     }

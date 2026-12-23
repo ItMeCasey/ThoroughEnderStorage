@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "thoroughenderstorage:ender_bag_elite"
+    },
+    {
+      "item": "thoroughenderstorage:tier_upgrade_ultimate"
+    }
+  ],
+  "result": {
+    "id": "thoroughenderstorage:ender_bag_ultimate",
+    "count": 1
+  }
+}
