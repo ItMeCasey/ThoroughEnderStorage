@@ -102,6 +102,8 @@ public final class ForgeVersionHelper {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return false;
         var entity = event.getItem();
         if (entity.hasPickUpDelay()) return false;
+        java.util.UUID reservedFor = net.minecraftforge.fml.util.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.world.entity.item.ItemEntity.class, entity, "target");
+        if (reservedFor != null && !reservedFor.equals(sp.getUUID())) return false;
         if (EnderBagItem.tryAutoPickup(sp, entity.getItem())) {
             entity.discard();
             sp.level().playSound(null, sp.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, 1.4f);

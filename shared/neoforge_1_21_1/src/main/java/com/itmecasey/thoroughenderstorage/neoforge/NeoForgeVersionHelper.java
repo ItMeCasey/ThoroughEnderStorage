@@ -63,6 +63,9 @@ public final class NeoForgeVersionHelper {
     }
 
     public static void register(IEventBus modBus) {
+        var recipes = net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, com.itmecasey.thoroughenderstorage.ModConstants.MOD_ID);
+        recipes.register("bag_upgrade", () -> com.itmecasey.thoroughenderstorage.v1_21_1.BagUpgradeRecipe.SERIALIZER);
+        recipes.register(modBus);
         modBus.addListener(NeoForgeVersionHelper::registerScreens);
         modBus.addListener(NeoForgeVersionHelper::registerRenderers);
         if (isClient()) {
@@ -76,7 +79,7 @@ public final class NeoForgeVersionHelper {
     private static void onItemPickup(ItemEntityPickupEvent.Pre event) {
         if (!(event.getPlayer() instanceof ServerPlayer sp)) return;
         var entity = event.getItemEntity();
-        if (entity.hasPickUpDelay()) return;
+        if (entity.hasPickUpDelay() || entity.getTarget() != null && !entity.getTarget().equals(sp.getUUID())) return;
         if (com.itmecasey.thoroughenderstorage.item.EnderBagItem.tryAutoPickup(sp, entity.getItem())) {
             entity.discard();
             sp.level().playSound(null, sp.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, 1.4f);

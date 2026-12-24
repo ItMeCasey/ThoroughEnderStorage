@@ -1,6 +1,7 @@
 package com.itmecasey.thoroughenderstorage.item;
 
 import com.itmecasey.thoroughenderstorage.block.AbstractEnderStorageBlockEntity;
+import com.itmecasey.thoroughenderstorage.block.EnderChestBlockEntity;
 import com.itmecasey.thoroughenderstorage.core.ColorCode;
 import com.itmecasey.thoroughenderstorage.core.FrequencyKey;
 import com.itmecasey.thoroughenderstorage.core.StorageScope;
@@ -30,6 +31,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 import java.util.function.Consumer;
@@ -145,6 +147,29 @@ public class EnderBagItem extends PlatformBagItem {
             }
         }
         return pickedStack.isEmpty();
+    }
+
+    /** Shift+Right-Click on an Ender Chest links the bag to it. Minecraft asks the item, not the block, while the player sneaks. */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (player == null || !player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof EnderChestBlockEntity chest)) {
+            return super.useOn(context);
+        }
+        if (player instanceof ServerPlayer sp) {
+            if (!chest.canAccess(sp)) {
+                VersionBridge.Holder.get().sendActionBar(sp, Component.translatable("message.thoroughenderstorage.no_access", chest.getScope().displayName()));
+                return InteractionResult.FAIL;
+            }
+            syncToBlockEntity(context.getItemInHand(), chest);
+            level.playSound(null, pos, SoundEvents.ENDER_EYE_LAUNCH, SoundSource.PLAYERS, 0.7f, 1.3f);
+            ColorCode code = chest.getColorCode();
+            VersionBridge.Holder.get().sendActionBar(sp, Component.translatable("message.thoroughenderstorage.bag_synced",
+                    chest.getScope().displayName(), code.slot0(), code.slot1(), code.slot2()));
+        }
+        return InteractionResult.SUCCESS;
     }
 
     @Override

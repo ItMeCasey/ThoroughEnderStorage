@@ -1,7 +1,6 @@
 package com.itmecasey.thoroughenderstorage.block;
 
 import com.itmecasey.thoroughenderstorage.core.StorageTier;
-import com.itmecasey.thoroughenderstorage.item.EnderBagItem;
 import com.itmecasey.thoroughenderstorage.menu.EnderChestMenu;
 import com.itmecasey.thoroughenderstorage.menu.MenuOpenData;
 import com.itmecasey.thoroughenderstorage.platform.PlatformBridge;
@@ -66,29 +65,6 @@ public class EnderChestBlock extends AbstractEnderStorageBlock {
 
     @Override
     protected InteractionResult onUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        // Shift+Right-Click with Ender Bag -> sync Bag to this Chest
-        if (player.isShiftKeyDown() && stack.getItem() instanceof EnderBagItem) {
-            if (!level.isClientSide() && player instanceof ServerPlayer sp) {
-                BlockEntity be = level.getBlockEntity(pos);
-                if (be instanceof EnderChestBlockEntity chestBe) {
-                    if (!chestBe.canAccess(sp)) {
-                        VersionBridge.Holder.get().sendActionBar(sp, Component.translatable("message.thoroughenderstorage.no_access", chestBe.getScope().displayName()));
-                        return InteractionResult.FAIL;
-                    }
-                    EnderBagItem.syncToBlockEntity(stack, chestBe);
-                    level.playSound(null, pos, SoundEvents.ENDER_EYE_LAUNCH, SoundSource.PLAYERS, 0.7f, 1.3f);
-                    VersionBridge.Holder.get().sendActionBar(sp, Component.translatable(
-                            "message.thoroughenderstorage.bag_synced",
-                            chestBe.getScope().displayName(),
-                            chestBe.getColorCode().slot0(),
-                            chestBe.getColorCode().slot1(),
-                            chestBe.getColorCode().slot2()
-                    ));
-                }
-            }
-            return InteractionResult.SUCCESS;
-        }
-
         InteractionResult commonResult = handleCommonItemUse(stack, state, level, pos, player, hit);
         if (commonResult != InteractionResult.PASS) {
             return commonResult;

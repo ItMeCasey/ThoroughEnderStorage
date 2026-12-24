@@ -101,7 +101,7 @@ public final class NeoForgeVersionHelper {
     private static void onItemPickup(ItemEntityPickupEvent.Pre event) {
         if (!(event.getPlayer() instanceof ServerPlayer sp)) return;
         var entity = event.getItemEntity();
-        if (entity.hasPickUpDelay()) return;
+        if (entity.hasPickUpDelay() || entity.getTarget() != null && !entity.getTarget().equals(sp.getUUID())) return;
         if (com.itmecasey.thoroughenderstorage.item.EnderBagItem.tryAutoPickup(sp, entity.getItem())) {
             entity.discard();
             sp.level().playSound(null, sp.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, 1.4f);

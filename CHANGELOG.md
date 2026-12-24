@@ -2,6 +2,13 @@
 
 ## 2026.12.4
 
+- Fixed: on Minecraft 26.1.2, 26.2 and 26.3, everything in Ender Chests and Ender Bags was gone after a restart. Items the old version did not load come back, unless an Ender Chest or Ender Tank was used after that restart and the world was saved.
+- Fixed: Shift+Right-Click on an Ender Chest with an Ender Bag did not link the bag, so bags could not leave the default code and Auto-Pickup did nothing.
+- Fixed: on Minecraft 26.1.2, 26.2 and 26.3, using a bucket with a fish or axolotl on an Ender Tank deleted the animal.
+- Fixed: scrolling in a chest with more than 54 slots could show the wrong items.
+- Fixed: upgrading an Ender Bag removed its link and Auto-Pickup setting.
+- Fixed: Auto-Pickup could take items meant for another player.
+- Fixed: a modified client could change Ender Chests and Ender Tanks from any distance.
 - Fixed: on NeoForge 26.1.2, 26.2 and 26.3, a pipe could delete or duplicate the fluid in an Ender Tank, for example when a smaller tank shared the code of a larger one.
 - Fixed: on Fabric and NeoForge 26.x, a canceled pipe transfer could leave the wrong items in a slot shared by several Ender Chests.
 - Fixed: on Forge and NeoForge, pipes kept using an Ender Chest's old colors after you changed them, or a chest you had removed.

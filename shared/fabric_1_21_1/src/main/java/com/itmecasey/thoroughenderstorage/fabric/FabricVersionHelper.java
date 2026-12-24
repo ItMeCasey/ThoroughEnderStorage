@@ -71,6 +71,7 @@ public final class FabricVersionHelper {
     }
 
     public static void registerMenusAndTab() {
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ModConstants.MOD_ID + ":bag_upgrade", com.itmecasey.thoroughenderstorage.v1_21_1.BagUpgradeRecipe.SERIALIZER);
         var chestMenuType = Registry.register(
                 BuiltInRegistries.MENU,
                 ModConstants.MOD_ID + ":ender_chest",

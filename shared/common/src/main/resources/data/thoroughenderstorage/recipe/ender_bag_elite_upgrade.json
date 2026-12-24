@@ -1,11 +1,8 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "thoroughenderstorage:ender_bag_advanced",
-    "thoroughenderstorage:tier_upgrade_elite"
-  ],
+  "type": "minecraft:crafting_transmute",
+  "input": "thoroughenderstorage:ender_bag_advanced",
+  "material": "thoroughenderstorage:tier_upgrade_elite",
   "result": {
-    "id": "thoroughenderstorage:ender_bag_elite",
-    "count": 1
+    "id": "thoroughenderstorage:ender_bag_elite"
   }
 }

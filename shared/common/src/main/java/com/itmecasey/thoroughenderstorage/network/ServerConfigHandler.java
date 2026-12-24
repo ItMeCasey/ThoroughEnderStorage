@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
 
 public final class ServerConfigHandler {
     private ServerConfigHandler() {}
@@ -29,11 +30,14 @@ public final class ServerConfigHandler {
         if (player == null) return;
         if (player.containerMenu instanceof EnderChestMenu menu && menu.containerId == payload.containerId()) {
             menu.setScrollRow(payload.scrollRow());
+            // the same slots now show other items, which Minecraft would not notice
+            menu.sendAllDataToRemote();
         }
     }
 
     public static void handle(ConfigUpdatePayload payload, ServerPlayer player) {
-        if (player == null) return;
+        if (player == null || !player.level().isLoaded(payload.pos())
+                || player.distanceToSqr(Vec3.atCenterOf(payload.pos())) > 64.0) return;
         BlockEntity be = player.level().getBlockEntity(payload.pos());
         if (!(be instanceof AbstractEnderStorageBlockEntity storageBe)) {
             return;

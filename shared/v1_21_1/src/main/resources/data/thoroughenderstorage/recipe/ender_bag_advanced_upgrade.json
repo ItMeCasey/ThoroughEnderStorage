@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "thoroughenderstorage:bag_upgrade",
   "ingredients": [
     {
       "item": "thoroughenderstorage:ender_bag_reinforced"

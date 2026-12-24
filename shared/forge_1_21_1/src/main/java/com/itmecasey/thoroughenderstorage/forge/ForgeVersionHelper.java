@@ -104,6 +104,9 @@ public final class ForgeVersionHelper {
 
     public static void register(FMLJavaModLoadingContext context, DeferredRegister<?>... registers) {
         IEventBus bus = context.getModEventBus();
+        var recipes = DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.RECIPE_SERIALIZERS, ModConstants.MOD_ID);
+        recipes.register("bag_upgrade", () -> com.itmecasey.thoroughenderstorage.v1_21_1.BagUpgradeRecipe.SERIALIZER);
+        recipes.register(bus);
         for (DeferredRegister<?> reg : registers) {
             reg.register(bus);
         }
@@ -121,6 +124,8 @@ public final class ForgeVersionHelper {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         var entity = event.getItem();
         if (entity.hasPickUpDelay()) return;
+        java.util.UUID reservedFor = net.minecraftforge.fml.util.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.world.entity.item.ItemEntity.class, entity, "target");
+        if (reservedFor != null && !reservedFor.equals(sp.getUUID())) return;
         if (EnderBagItem.tryAutoPickup(sp, entity.getItem())) {
             entity.discard();
             sp.level().playSound(null, sp.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, 1.4f);

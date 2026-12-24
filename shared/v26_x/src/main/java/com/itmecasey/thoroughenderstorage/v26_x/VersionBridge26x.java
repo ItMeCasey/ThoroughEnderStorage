@@ -50,10 +50,10 @@ public final class VersionBridge26x implements VersionBridge {
     private static final Codec<SavedData26x> SAVED_DATA_CODEC = CompoundTag.CODEC.xmap(
             tag -> {
                 SavedData26x d = new SavedData26x();
-                d.readData(tag, null);
+                d.unread = tag;
                 return d;
             },
-            d -> d.writeData(new CompoundTag(), null)
+            SavedData26x::toTag
     );
 
     private static final SavedDataType<SavedData26x> SAVED_DATA_TYPE = new SavedDataType<>(
@@ -70,7 +70,9 @@ public final class VersionBridge26x implements VersionBridge {
 
     @Override
     public EnderStorageSavedData getSavedData(ServerLevel overworld) {
-        return overworld.getDataStorage().computeIfAbsent(SAVED_DATA_TYPE);
+        SavedData26x data = overworld.getDataStorage().computeIfAbsent(SAVED_DATA_TYPE);
+        data.use(overworld.registryAccess());
+        return data;
     }
 
     @Override
@@ -208,6 +210,22 @@ public final class VersionBridge26x implements VersionBridge {
         return ClientScreens26x.styledButton(x, y, w, h, label, hamburger, onPress);
     }
 
+    /** Items can only be read and written with the world's registries, which the codec above is not given. */
     private static final class SavedData26x extends EnderStorageSavedData {
+        private CompoundTag unread;
+        private HolderLookup.Provider registries;
+
+        void use(HolderLookup.Provider now) {
+            registries = now;
+            if (unread != null) {
+                CompoundTag tag = unread;
+                unread = null;
+                readData(tag, now);
+            }
+        }
+
+        CompoundTag toTag() {
+            return unread != null ? unread.copy() : writeData(new CompoundTag(), registries);
+        }
     }
 }

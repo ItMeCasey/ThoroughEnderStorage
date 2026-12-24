@@ -141,7 +141,8 @@ public class EnderTankBlock extends AbstractEnderStorageBlock {
         } else {
             // Fill 1000 mB from filled bucket
             Fluid bucketFluid = VersionBridge.Holder.get().getBucketFluid(bucketItem);
-            if (bucketFluid != Fluids.EMPTY && tank.fill(bucketFluid, 1000, tier, true) == 1000) {
+            // a bucket with an animal in it is not the bucket of its fluid
+            if (bucketFluid != Fluids.EMPTY && bucketFluid.getBucket() == bucketItem && tank.fill(bucketFluid, 1000, tier, true) == 1000) {
                 tank.fill(bucketFluid, 1000, tier, false);
                 if (!player.getAbilities().instabuild) {
                     player.setItemInHand(hand, new ItemStack(Items.BUCKET));

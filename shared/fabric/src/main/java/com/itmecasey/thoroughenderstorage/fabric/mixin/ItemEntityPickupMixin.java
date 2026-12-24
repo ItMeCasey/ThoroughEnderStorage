@@ -22,9 +22,12 @@ public abstract class ItemEntityPickupMixin {
     @Shadow
     public abstract boolean hasPickUpDelay();
 
+    @Shadow
+    private java.util.UUID target;
+
     @Inject(method = "playerTouch", at = @At("HEAD"), cancellable = true)
     private void thoroughenderstorage$autoPickup(Player player, CallbackInfo ci) {
-        if (!(player instanceof ServerPlayer sp) || this.hasPickUpDelay()) {
+        if (!(player instanceof ServerPlayer sp) || this.hasPickUpDelay() || this.target != null && !this.target.equals(player.getUUID())) {
             return;
         }
         ItemStack stack = this.getItem();
