@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.data.AtlasIds;
@@ -81,7 +80,7 @@ public class EnderTankRenderer26x implements BlockEntityRenderer<EnderTankBlockE
                 int fluidColor = pb.getFluidTint(state.fluid);
                 int fluidLight = pb.isFluidGlowing(state.fluid) ? 0x00F000F0 : light;
 
-                collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), (pose, vc) -> {
+                collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), (pose, vc) -> {
                     PoseStack tmp = new PoseStack();
                     tmp.last().pose().set(pose.pose());
                     tmp.last().normal().set(pose.normal());

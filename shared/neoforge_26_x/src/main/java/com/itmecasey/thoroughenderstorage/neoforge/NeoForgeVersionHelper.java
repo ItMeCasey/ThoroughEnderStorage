@@ -66,10 +66,10 @@ public final class NeoForgeVersionHelper {
 
     public static int getFluidTint(Fluid fluid) {
         FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState());
-        if (model.tintSource() == null) {
+        if (model.fluidTintSource() == null) {
             return 0xFFFFFFFF;
         }
-        int c = model.tintSource().color(fluid.defaultFluidState().createLegacyBlock());
+        int c = model.fluidTintSource().color(fluid.defaultFluidState());
         if (c == -1 && fluid.defaultFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
             return 0xFF3F76E4;
         }

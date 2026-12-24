@@ -27,9 +27,10 @@ public abstract class PlatformBagItem extends Item {
         return onUseBag(level, player, hand);
     }
 
+    // Deprecated in favor of data components, but Minecraft only shows its own component types; this is still the hook for an item's own lines.
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipAdder, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, tooltipAdder, flag);
         addTooltipLines(stack, tooltipAdder);
     }
 }

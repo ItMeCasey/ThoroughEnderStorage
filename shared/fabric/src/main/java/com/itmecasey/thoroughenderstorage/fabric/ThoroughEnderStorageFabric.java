@@ -19,7 +19,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
@@ -101,7 +100,7 @@ public class ThoroughEnderStorageFabric implements ModInitializer {
         BlockEntityType<EnderChestBlockEntity> chestBeType = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 ModConstants.MOD_ID + ":ender_chest",
-                FabricBlockEntityTypeBuilder.create(EnderChestBlockEntity::new, chestBlocks).build()
+                FabricVersionHelper.createBlockEntityType(EnderChestBlockEntity::new, chestBlocks)
         );
         ModRegistry.CHEST_BLOCK_ENTITY = () -> chestBeType;
 
@@ -109,7 +108,7 @@ public class ThoroughEnderStorageFabric implements ModInitializer {
         BlockEntityType<EnderTankBlockEntity> tankBeType = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 ModConstants.MOD_ID + ":ender_tank",
-                FabricBlockEntityTypeBuilder.create(EnderTankBlockEntity::new, tankBlocks).build()
+                FabricVersionHelper.createBlockEntityType(EnderTankBlockEntity::new, tankBlocks)
         );
         ModRegistry.TANK_BLOCK_ENTITY = () -> tankBeType;
 
