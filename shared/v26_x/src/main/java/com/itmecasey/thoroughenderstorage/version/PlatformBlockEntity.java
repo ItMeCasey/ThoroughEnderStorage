@@ -1,5 +1,6 @@
 package com.itmecasey.thoroughenderstorage.version;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +31,10 @@ public abstract class PlatformBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        input.read("TESData", CompoundTag.CODEC).ifPresent(tag -> loadStorageTag(tag, null));
+        // 1.21.1 saved the same values without the TESData tag around them
+        input.read("TESData", CompoundTag.CODEC)
+                .or(() -> input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).filter(tag -> tag.contains("Scope")))
+                .ifPresent(tag -> loadStorageTag(tag, null));
     }
 
     @Override

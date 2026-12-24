@@ -3,7 +3,7 @@
 ## 2026.12.4
 
 - Fixed: on Minecraft 26.1.2, 26.2 and 26.3, everything in Ender Chests and Ender Bags was gone after a restart. Items that are still in the world's save come back. Enchanted items do not, because the old version never saved them, and neither do items from before a restart after which an Ender Chest, Ender Bag or Ender Tank was used.
-- Fixed: moving a world from Minecraft 1.21.1 to 26.x left the contents of Ender Chests, Ender Bags and Ender Tanks behind.
+- Fixed: moving a world from Minecraft 1.21.1 to 26.x left the contents of Ender Chests, Ender Bags and Ender Tanks behind, and reset the colors and owner of placed chests and tanks. Worlds already opened on 26.x with an older version of the mod are not changed.
 - Fixed: Shift+Right-Click on an Ender Chest with an Ender Bag did not link the bag, so bags could not leave the default code and Auto-Pickup did nothing.
 - Fixed: on Minecraft 26.1.2, 26.2 and 26.3, using a bucket with a fish or axolotl on an Ender Tank deleted the animal.
 - Fixed: scrolling in a chest with more than 54 slots could show the wrong items.

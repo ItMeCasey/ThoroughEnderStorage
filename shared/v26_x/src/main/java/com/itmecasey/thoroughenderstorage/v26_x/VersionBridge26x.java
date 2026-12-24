@@ -50,7 +50,6 @@ import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -87,8 +86,8 @@ public final class VersionBridge26x implements VersionBridge {
         SavedData26x data = overworld.getDataStorage().computeIfAbsent(SAVED_DATA_TYPE);
         data.use(overworld.registryAccess());
         if (data.fresh) {
-            data.fresh = false;
             data.takeFrom1211(overworld);
+            data.fresh = false;
         }
         return data;
     }
@@ -214,7 +213,9 @@ public final class VersionBridge26x implements VersionBridge {
     @Override
     public void loadItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider registries) {
         if (registries == null) return;
-        ContainerHelper.loadAllItems(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag), items);
+        try (ProblemReporter.ScopedCollector problems = new ProblemReporter.ScopedCollector(ModConstants.LOGGER)) {
+            ContainerHelper.loadAllItems(TagValueInput.create(problems, registries, tag), items);
+        }
     }
 
     @Override
@@ -245,8 +246,11 @@ public final class VersionBridge26x implements VersionBridge {
 
         /** Minecraft 26.1 looks for saved data in another place and leaves the files of mods behind when it upgrades a world. */
         void takeFrom1211(ServerLevel overworld) {
-            Path file = overworld.getServer().getWorldPath(LevelResource.ROOT).resolve("data/" + EnderStorageSavedData.DATA_NAME + ".dat");
-            if (!Files.exists(file)) {
+            Path world = overworld.getServer().getWorldPath(LevelResource.ROOT);
+            Path file = world.resolve("data/" + EnderStorageSavedData.DATA_NAME + ".dat");
+            // a file of this version that exists but could not be read must not bring back the older contents
+            Path current = world.resolve("dimensions/minecraft/overworld/data/" + ModConstants.MOD_ID + "/" + EnderStorageSavedData.DATA_NAME + ".dat");
+            if (!Files.exists(file) || Files.exists(current)) {
                 return;
             }
             try {
@@ -262,8 +266,9 @@ public final class VersionBridge26x implements VersionBridge {
                 }
                 readData(tag, registries);
                 setDirty();
-            } catch (IOException e) {
-                throw new UncheckedIOException("Could not read the Ender Storage contents in " + file.getFileName(), e);
+            } catch (IOException | RuntimeException e) {
+                setDirty(false); // saving the empty contents would hide the old file for good
+                throw new IllegalStateException("Could not read the Ender Storage contents in " + file, e);
             }
         }
 
