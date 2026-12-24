@@ -64,7 +64,8 @@ public class EnderTankBlockEntity extends AbstractEnderStorageBlockEntity {
     @Override
     protected void saveStorageTag(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveStorageTag(tag, registries);
-        if (level instanceof ServerLevel) {
+        // only for the client; a save on 26.x has no registries and must not depend on the shared contents
+        if (registries != null && level instanceof ServerLevel) {
             FrequencyFluidTank tank = getServerTank();
             if (tank != null) {
                 tag.putString("SyncedFluid", VersionBridge.Holder.get().getFluidId(tank.getFluid()));

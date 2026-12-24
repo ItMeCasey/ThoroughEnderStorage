@@ -238,9 +238,8 @@ public final class VersionBridge26x implements VersionBridge {
         void use(HolderLookup.Provider now) {
             registries = now;
             if (unread != null) {
-                CompoundTag tag = unread;
-                unread = null;
-                readData(tag, now);
+                readData(unread, now);
+                unread = null; // only now: until it is read, a save writes the original back
             }
         }
 
