@@ -6,6 +6,8 @@ import com.itmecasey.thoroughenderstorage.core.StorageScope;
 import com.itmecasey.thoroughenderstorage.platform.VersionBridge;
 import com.itmecasey.thoroughenderstorage.storage.EnderStorageSavedData;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.Dynamic;
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.BlockPos;
@@ -16,6 +18,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -23,6 +29,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.datafix.DataFixers;
+import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DyeColor;
@@ -37,9 +45,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -51,6 +64,7 @@ public final class VersionBridge26x implements VersionBridge {
             tag -> {
                 SavedData26x d = new SavedData26x();
                 d.unread = tag;
+                d.fresh = false;
                 return d;
             },
             SavedData26x::toTag
@@ -72,6 +86,10 @@ public final class VersionBridge26x implements VersionBridge {
     public EnderStorageSavedData getSavedData(ServerLevel overworld) {
         SavedData26x data = overworld.getDataStorage().computeIfAbsent(SAVED_DATA_TYPE);
         data.use(overworld.registryAccess());
+        if (data.fresh) {
+            data.fresh = false;
+            data.takeFrom1211(overworld);
+        }
         return data;
     }
 
@@ -213,6 +231,7 @@ public final class VersionBridge26x implements VersionBridge {
     /** Items can only be read and written with the world's registries, which the codec above is not given. */
     private static final class SavedData26x extends EnderStorageSavedData {
         private CompoundTag unread;
+        private boolean fresh = true;
         private HolderLookup.Provider registries;
 
         void use(HolderLookup.Provider now) {
@@ -221,6 +240,30 @@ public final class VersionBridge26x implements VersionBridge {
                 CompoundTag tag = unread;
                 unread = null;
                 readData(tag, now);
+            }
+        }
+
+        /** Minecraft 26.1 looks for saved data in another place and leaves the files of mods behind when it upgrades a world. */
+        void takeFrom1211(ServerLevel overworld) {
+            Path file = overworld.getServer().getWorldPath(LevelResource.ROOT).resolve("data/" + EnderStorageSavedData.DATA_NAME + ".dat");
+            if (!Files.exists(file)) {
+                return;
+            }
+            try {
+                CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
+                int from = root.getIntOr("DataVersion", 3955);
+                int to = SharedConstants.getCurrentVersion().dataVersion().version();
+                CompoundTag tag = root.getCompoundOrEmpty("data");
+                for (Tag chest : tag.getListOrEmpty("Chests")) {
+                    ListTag items = ((CompoundTag) chest).getListOrEmpty("Items");
+                    for (int i = 0; i < items.size(); i++) {
+                        items.set(i, DataFixers.getDataFixer().update(References.ITEM_STACK, new Dynamic<>(NbtOps.INSTANCE, items.get(i)), from, to).getValue());
+                    }
+                }
+                readData(tag, registries);
+                setDirty();
+            } catch (IOException e) {
+                throw new UncheckedIOException("Could not read the Ender Storage contents in " + file.getFileName(), e);
             }
         }
 
