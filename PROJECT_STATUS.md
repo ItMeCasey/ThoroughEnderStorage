@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-24
-Summary: 2026.12.4 fixes the server crash, chest contents lost after a restart on 26.x and many smaller bugs; every build passed its server and client checks. The broken 26.x files are archived on CurseForge.
+Summary: 2026.12.4 fixes the server crash, chest contents lost after a restart on 26.x and many smaller bugs; released on all 12 builds. The broken 26.x files are archived on CurseForge.
 Spend: none
 
 ## Released
@@ -22,4 +22,4 @@ Spend: none
 - [x] Contents kept after a restart on 26.x, and when a 1.21.1 world moves to 26.x; checked on real servers (w:4)
 - [~] Bag links, animal buckets, scrolling, bag upgrades, Auto-Pickup, pipes and tanks; compiled and reviewed, not played (w:3)
 - [x] Broken 26.x files archived on CurseForge (w:1)
-- [ ] Release 2026.12.4, approved by Casey once the checks are clean (w:2)
+- [x] Release 2026.12.4 (CurseForge Release, GitHub Latest), all 12 builds (w:2)
