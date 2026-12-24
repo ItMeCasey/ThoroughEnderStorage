@@ -40,34 +40,13 @@ import net.minecraftforge.registries.DeferredRegister;
 public final class ForgeVersionHelper {
     private static final SimpleChannel CHANNEL = ChannelBuilder.named(
             Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "main")
-    ).networkProtocolVersion(1).simpleChannel();
-
-    static {
-        CHANNEL.messageBuilder(ConfigUpdatePayload.class)
-                .encoder((msg, buf) -> ConfigUpdatePayload.STREAM_CODEC.encode(buf, msg))
-                .decoder(ConfigUpdatePayload.STREAM_CODEC::decode)
-                .consumerMainThread((msg, ctx) -> {
-                    ServerConfigHandler.handle(msg, ctx.getSender());
-                    ctx.setPacketHandled(true);
-                })
-                .add();
-        CHANNEL.messageBuilder(ScrollUpdatePayload.class)
-                .encoder((msg, buf) -> ScrollUpdatePayload.STREAM_CODEC.encode(buf, msg))
-                .decoder(ScrollUpdatePayload.STREAM_CODEC::decode)
-                .consumerMainThread((msg, ctx) -> {
-                    ServerConfigHandler.handleScroll(msg, ctx.getSender());
-                    ctx.setPacketHandled(true);
-                })
-                .add();
-        CHANNEL.messageBuilder(BagSettingsPayload.class)
-                .encoder((msg, buf) -> BagSettingsPayload.STREAM_CODEC.encode(buf, msg))
-                .decoder(BagSettingsPayload.STREAM_CODEC::decode)
-                .consumerMainThread((msg, ctx) -> {
-                    ServerConfigHandler.handleBagSettings(msg, ctx.getSender());
-                    ctx.setPacketHandled(true);
-                })
-                .add();
-    }
+    ).networkProtocolVersion(1).simpleChannel()
+            .play()
+            .serverbound()
+            .addMain(ConfigUpdatePayload.class, ConfigUpdatePayload.STREAM_CODEC.cast(), (msg, ctx) -> ServerConfigHandler.handle(msg, ctx.getSender()))
+            .addMain(ScrollUpdatePayload.class, ScrollUpdatePayload.STREAM_CODEC.cast(), (msg, ctx) -> ServerConfigHandler.handleScroll(msg, ctx.getSender()))
+            .addMain(BagSettingsPayload.class, BagSettingsPayload.STREAM_CODEC.cast(), (msg, ctx) -> ServerConfigHandler.handleBagSettings(msg, ctx.getSender()))
+            .build();
 
     private ForgeVersionHelper() {}
 
