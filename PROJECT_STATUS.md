@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: The dedicated server crash is fixed in source for NeoForge, Fabric and Forge 1.21.1 (2026.12.4), not yet released.
+Summary: 2026.12.4 fixes the server crash, chest contents lost after a restart on 26.x and many smaller bugs; it is in its final checks. The broken 26.x files are archived on CurseForge.
 Spend: none
 
 ## Released
@@ -17,6 +17,9 @@ Spend: none
 - [x] Forge dedicated server crash fixed; the Forge development server starts on every changed build (w:3)
 - [x] Release Forge 2026.12.3 (CurseForge Release, GitHub Latest) (w:2)
 
-## NeoForge, Fabric and Forge 1.21.1 2026.12.4 server startup
+## 2026.12.4 fixes
 - [~] Dedicated server crash fixed; every changed build starts the development server (w:3)
-- [ ] Release 2026.12.4, waiting for Casey's OK (w:2)
+- [~] Contents kept after a restart on 26.x, and when a 1.21.1 world moves to 26.x; checked on real servers (w:4)
+- [~] Bag links, animal buckets, scrolling, bag upgrades, Auto-Pickup, pipes and tanks; compiled and reviewed, not played (w:3)
+- [x] Broken 26.x files archived on CurseForge (w:1)
+- [ ] Release 2026.12.4, approved by Casey once the checks are clean (w:2)
