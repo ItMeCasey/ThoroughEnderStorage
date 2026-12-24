@@ -32,7 +32,7 @@ public class EnderTankBlockEntity extends AbstractEnderStorageBlockEntity {
     }
 
     public FrequencyFluidTank getServerTank() {
-        if (level instanceof ServerLevel serverLevel) {
+        if (level instanceof ServerLevel serverLevel && !isRemoved()) {
             return EnderStorageSavedData.get(serverLevel).getOrCreateTank(getFrequencyKey());
         }
         return null;

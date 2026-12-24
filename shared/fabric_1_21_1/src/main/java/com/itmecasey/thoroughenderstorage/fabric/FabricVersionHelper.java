@@ -1,5 +1,8 @@
 package com.itmecasey.thoroughenderstorage.fabric;
 
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import com.itmecasey.thoroughenderstorage.ModConstants;
 import com.itmecasey.thoroughenderstorage.block.EnderChestBlockEntity;
 import com.itmecasey.thoroughenderstorage.core.ColorCode;
@@ -35,7 +38,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -106,8 +108,10 @@ public final class FabricVersionHelper {
 
     public static void registerItemTransfer(BlockEntityType<EnderChestBlockEntity> chestBeType) {
         ItemStorage.SIDED.registerForBlockEntity((be, dir) -> {
-            Container inv = be.getTieredInventory();
-            return inv != null ? InventoryStorage.of(inv, dir) : null;
+            var shared = be.getSharedInventory();
+            if (shared == null) return null;
+            var slots = InventoryStorage.of(shared.all(), null).getSlots().subList(0, be.getTier().chestSlots());
+            return new CombinedSlottedStorage<ItemVariant, SingleSlotStorage<ItemVariant>>(slots);
         }, chestBeType);
     }
 

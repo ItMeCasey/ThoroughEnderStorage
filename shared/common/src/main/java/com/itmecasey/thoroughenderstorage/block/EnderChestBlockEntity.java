@@ -28,12 +28,17 @@ public class EnderChestBlockEntity extends AbstractEnderStorageBlockEntity {
         return StorageTier.BASIC;
     }
 
-    public Container getTieredInventory() {
-        if (level instanceof ServerLevel serverLevel) {
-            FrequencyItemInventory inv = EnderStorageSavedData.get(serverLevel).getOrCreateChest(getFrequencyKey());
-            return inv.view(getTier());
+    /** The shared items of this chest's current code, or null once the chest is gone. */
+    public FrequencyItemInventory getSharedInventory() {
+        if (level instanceof ServerLevel serverLevel && !isRemoved()) {
+            return EnderStorageSavedData.get(serverLevel).getOrCreateChest(getFrequencyKey());
         }
         return null;
+    }
+
+    public Container getTieredInventory() {
+        FrequencyItemInventory inv = getSharedInventory();
+        return inv != null ? inv.view(getTier()) : null;
     }
 
     public void onPlayerOpen() {

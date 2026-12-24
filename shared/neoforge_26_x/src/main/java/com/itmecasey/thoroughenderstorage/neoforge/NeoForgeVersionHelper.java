@@ -1,5 +1,7 @@
 package com.itmecasey.thoroughenderstorage.neoforge;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.itmecasey.thoroughenderstorage.block.EnderChestBlockEntity;
 import com.itmecasey.thoroughenderstorage.ModConstants;
 import com.itmecasey.thoroughenderstorage.block.EnderTankBlockEntity;
 import com.itmecasey.thoroughenderstorage.registry.ModRegistry;
@@ -118,10 +120,8 @@ public final class NeoForgeVersionHelper {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModRegistry.CHEST_BLOCK_ENTITY.get(), (be, dir) -> {
-            var inv = be.getTieredInventory();
-            return inv != null ? VanillaContainerWrapper.of(inv) : null;
-        });
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModRegistry.CHEST_BLOCK_ENTITY.get(), (be, dir) ->
+                new ChestHandler(be));
 
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModRegistry.TANK_BLOCK_ENTITY.get(), (be, dir) ->
                 new NeoForge26xTankHandler(be));
@@ -129,35 +129,88 @@ public final class NeoForgeVersionHelper {
 
     private record FluidSnap(Fluid fluid, int amount) {}
 
-    private static final class NeoForge26xTankHandler extends SnapshotJournal<FluidSnap> implements ResourceHandler<FluidResource> {
-        private final EnderTankBlockEntity be;
+    /** The shared slots a chest's tier reaches. It follows the chest when its colors or scope change, and is empty once the chest is gone. */
+    private record ChestHandler(EnderChestBlockEntity be) implements ResourceHandler<ItemResource> {
+        private ResourceHandler<ItemResource> now(int index) {
+            java.util.Objects.checkIndex(index, size());
+            var shared = be.getSharedInventory();
+            return shared == null ? null : VanillaContainerWrapper.of(shared.all());
+        }
 
-        NeoForge26xTankHandler(EnderTankBlockEntity be) {
-            this.be = be;
+        @Override
+        public int size() {
+            return be.getTier().chestSlots();
+        }
+
+        @Override
+        public ItemResource getResource(int index) {
+            var now = now(index);
+            return now == null ? ItemResource.EMPTY : now.getResource(index);
+        }
+
+        @Override
+        public long getAmountAsLong(int index) {
+            var now = now(index);
+            return now == null ? 0L : now.getAmountAsLong(index);
+        }
+
+        @Override
+        public long getCapacityAsLong(int index, ItemResource resource) {
+            var now = now(index);
+            return now == null ? 0L : now.getCapacityAsLong(index, resource);
+        }
+
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            var now = now(index);
+            return now != null && now.isValid(index, resource);
+        }
+
+        @Override
+        public int insert(int index, ItemResource resource, int amount, TransactionContext tx) {
+            var now = now(index);
+            return now == null ? 0 : now.insert(index, resource, amount, tx);
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext tx) {
+            var now = now(index);
+            return now == null ? 0 : now.extract(index, resource, amount, tx);
+        }
+    }
+
+    /** Undoes a tank's changes when the transfer around them is called off: one per tank, however many blocks share it. */
+    private static final class TankJournal extends SnapshotJournal<FluidSnap> {
+        private final FrequencyFluidTank tank;
+        private final java.util.Set<EnderTankBlockEntity> changed = new java.util.HashSet<>();
+
+        TankJournal(FrequencyFluidTank tank) {
+            this.tank = tank;
+        }
+
+        void change(EnderTankBlockEntity be, TransactionContext tx) {
+            updateSnapshots(tx);
+            changed.add(be);
         }
 
         @Override
         protected FluidSnap createSnapshot() {
-            FrequencyFluidTank t = be.getServerTank();
-            return t == null ? new FluidSnap(Fluids.EMPTY, 0) : new FluidSnap(t.getFluid(), t.getAmount());
+            return new FluidSnap(tank.getFluid(), tank.getAmount());
         }
 
         @Override
         protected void revertToSnapshot(FluidSnap snap) {
-            FrequencyFluidTank t = be.getServerTank();
-            if (t == null) return;
-            t.drain(t.getAmount(), true);
-            t.drain(t.getAmount(), false);
-            if (snap.fluid() != Fluids.EMPTY && snap.amount() > 0) {
-                t.fill(snap.fluid(), snap.amount(), be.getTier(), false);
-            }
+            tank.restore(snap.fluid(), snap.amount());
         }
 
         @Override
         protected void onRootCommit(FluidSnap originalState) {
-            be.syncToClients();
+            changed.forEach(EnderTankBlockEntity::syncToClients);
+            changed.clear();
         }
+    }
 
+    private record NeoForge26xTankHandler(EnderTankBlockEntity be) implements ResourceHandler<FluidResource> {
         @Override
         public int size() {
             return 1;
@@ -191,7 +244,7 @@ public final class NeoForgeVersionHelper {
             if (t == null || resource.isEmpty() || amount <= 0) return 0;
             int sim = t.fill(resource.getFluid(), amount, be.getTier(), true);
             if (sim > 0) {
-                updateSnapshots(tx);
+                t.transactions(() -> new TankJournal(t)).change(be, tx);
                 t.fill(resource.getFluid(), sim, be.getTier(), false);
             }
             return sim;
@@ -203,7 +256,7 @@ public final class NeoForgeVersionHelper {
             if (t == null || resource.isEmpty() || amount <= 0) return 0;
             int sim = t.drain(resource.getFluid(), amount, true);
             if (sim > 0) {
-                updateSnapshots(tx);
+                t.transactions(() -> new TankJournal(t)).change(be, tx);
                 t.drain(resource.getFluid(), sim, false);
             }
             return sim;

@@ -2,6 +2,9 @@
 
 ## 2026.12.4
 
+- Fixed: on NeoForge 26.1.2, 26.2 and 26.3, a pipe could delete or duplicate the fluid in an Ender Tank, for example when a smaller tank shared the code of a larger one.
+- Fixed: on Fabric and NeoForge 26.x, a canceled pipe transfer could leave the wrong items in a slot shared by several Ender Chests.
+- Fixed: on Forge and NeoForge, pipes kept using an Ender Chest's old colors after you changed them, or a chest you had removed.
 - Fixed: on NeoForge and Fabric 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.
 - Fixed: on Minecraft 1.21.1, none of the mod's recipes loaded.
 - Fixed: on Fabric, the mod logged a mixin configuration error at startup.

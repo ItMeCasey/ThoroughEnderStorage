@@ -9,6 +9,7 @@ import com.itmecasey.thoroughenderstorage.network.ConfigUpdatePayload;
 import com.itmecasey.thoroughenderstorage.network.ScrollUpdatePayload;
 import com.itmecasey.thoroughenderstorage.network.ServerConfigHandler;
 import com.itmecasey.thoroughenderstorage.registry.ModRegistry;
+import com.itmecasey.thoroughenderstorage.storage.LiveChestContainer;
 import com.itmecasey.thoroughenderstorage.v26_x.EnderChestRenderer26x;
 import com.itmecasey.thoroughenderstorage.v26_x.EnderChestScreen26x;
 import com.itmecasey.thoroughenderstorage.v26_x.EnderTankRenderer26x;
@@ -42,7 +43,6 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.PacketDistributor;
@@ -113,29 +113,21 @@ public final class ForgeVersionHelper {
     private static void onAttachBlockEntityCaps(AttachCapabilitiesEvent.BlockEntities event) {
         BlockEntity be = event.getObject();
         if (be instanceof EnderChestBlockEntity chestBe) {
-            event.addCapability(Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "item_handler"), new ICapabilityProvider() {
-                @Override
-                public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-                    if (cap == ForgeCapabilities.ITEM_HANDLER) {
-                        var inv = chestBe.getTieredInventory();
-                        if (inv != null) {
-                            return LazyOptional.of(() -> (IItemHandler) new InvWrapper(inv)).cast();
-                        }
-                    }
-                    return LazyOptional.empty();
-                }
-            });
+            attach(event, "item_handler", ForgeCapabilities.ITEM_HANDLER, LazyOptional.of(() -> new InvWrapper(new LiveChestContainer(chestBe))));
         } else if (be instanceof EnderTankBlockEntity tankBe) {
-            event.addCapability(Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "fluid_handler"), new ICapabilityProvider() {
-                @Override
-                public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-                    if (cap == ForgeCapabilities.FLUID_HANDLER) {
-                        return LazyOptional.of(() -> new ForgeFluidHandler(tankBe)).cast();
-                    }
-                    return LazyOptional.empty();
-                }
-            });
+            attach(event, "fluid_handler", ForgeCapabilities.FLUID_HANDLER, LazyOptional.of(() -> new ForgeFluidHandler(tankBe)));
         }
+    }
+
+    /** Offers one handler for the block's whole life and tells pipes when the block is gone. */
+    private static <H> void attach(AttachCapabilitiesEvent.BlockEntities event, String name, Capability<H> wanted, LazyOptional<H> handler) {
+        event.addCapability(Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, name), new ICapabilityProvider() {
+            @Override
+            public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+                return wanted.orEmpty(cap, handler);
+            }
+        });
+        event.addListener(handler::invalidate);
     }
 
     private static final class ForgeFluidHandler implements IFluidHandler {

@@ -12,6 +12,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
  * Shared 135-slot backing inventory for a single Chest FrequencyKey.
  * Individual chests and bags access this through a TieredContainerView capped to their own StorageTier.
@@ -19,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 public final class FrequencyItemInventory {
     private final NonNullList<ItemStack> items = NonNullList.withSize(StorageTier.MAX_CHEST_SLOTS, ItemStack.EMPTY);
     private final Runnable markDirty;
+    private final Map<StorageTier, TieredContainerView> views = new EnumMap<>(StorageTier.class);
 
     public FrequencyItemInventory(Runnable markDirty) {
         this.markDirty = markDirty;
@@ -32,8 +36,15 @@ public final class FrequencyItemInventory {
         markDirty.run();
     }
 
+    /** One view per tier, always the same object. */
     public TieredContainerView view(StorageTier tier) {
-        return new TieredContainerView(this, tier);
+        return views.computeIfAbsent(tier, t -> new TieredContainerView(this, t));
+    }
+
+    /** All slots. The loaders keep one undo record per container, so every tier has to move items through this one. */
+    public TieredContainerView all() {
+        StorageTier[] tiers = StorageTier.values();
+        return view(tiers[tiers.length - 1]);
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

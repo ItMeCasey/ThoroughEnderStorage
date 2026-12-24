@@ -95,10 +95,8 @@ public final class NeoForgeVersionHelper {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.CHEST_BLOCK_ENTITY.get(), (be, dir) -> {
-            var inv = be.getTieredInventory();
-            return inv != null ? new InvWrapper(inv) : null;
-        });
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.CHEST_BLOCK_ENTITY.get(), (be, dir) ->
+                new InvWrapper(new com.itmecasey.thoroughenderstorage.storage.LiveChestContainer(be)));
 
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.TANK_BLOCK_ENTITY.get(), (be, dir) ->
                 new IFluidHandler() {
