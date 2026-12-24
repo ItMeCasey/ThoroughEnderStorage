@@ -5,7 +5,12 @@
 - Fixed: on NeoForge and Fabric 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.
 - Fixed: on Minecraft 1.21.1, none of the mod's recipes loaded.
 - Fixed: on Fabric, the mod logged a mixin configuration error at startup.
+- Fixed: Ender Chests and Ender Tanks dropped nothing when mined in survival.
+- Fixed: on Fabric, pipes could duplicate or delete the fluid in an Ender Tank.
+- Fixed: on Forge 26.1.2, 26.2 and 26.3, pipes did not connect to Ender Chests and Ender Tanks.
+- Fixed: on Forge and NeoForge 1.21.1, the color bands on Ender Bags had no color.
 - Replaced calls that Minecraft, NeoForge and the Fabric API have deprecated.
+- Forge 26.2 servers need Forge 65.1.10 or newer; Forge 65.1.7 itself crashes on a dedicated server.
 
 ## 2026.12.3
 

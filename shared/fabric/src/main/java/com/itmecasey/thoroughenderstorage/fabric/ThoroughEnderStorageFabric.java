@@ -25,6 +25,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Registry;
@@ -165,6 +166,27 @@ public class ThoroughEnderStorageFabric implements ModInitializer {
         }
     }
 
+    private record TankContent(Fluid fluid, int amount) {}
+
+    /** Undoes a tank's changes when the transfer around them is called off. */
+    private static final class TankTransactions extends SnapshotParticipant<TankContent> {
+        private final FrequencyFluidTank tank;
+
+        TankTransactions(FrequencyFluidTank tank) {
+            this.tank = tank;
+        }
+
+        @Override
+        protected TankContent createSnapshot() {
+            return new TankContent(tank.getFluid(), tank.getAmount());
+        }
+
+        @Override
+        protected void readSnapshot(TankContent content) {
+            tank.restore(content.fluid(), content.amount());
+        }
+    }
+
     private static final class FabricTankStorage implements SingleSlotStorage<FluidVariant> {
         private final EnderTankBlockEntity be;
 
@@ -178,16 +200,13 @@ public class ThoroughEnderStorageFabric implements ModInitializer {
             if (tank == null || resource.isBlank() || maxAmount <= 0) return 0;
             int mb = (int) Math.min(Integer.MAX_VALUE, maxAmount / 81L);
             if (mb <= 0) return 0;
-            int sim = tank.fill(resource.getFluid(), mb, be.getTier(), true);
-            if (sim > 0) {
-                transaction.addCloseCallback((t, result) -> {
-                    if (result.wasCommitted()) {
-                        tank.fill(resource.getFluid(), sim, be.getTier(), false);
-                        be.syncToClients();
-                    }
-                });
-            }
-            return sim * 81L;
+            if (tank.fill(resource.getFluid(), mb, be.getTier(), true) <= 0) return 0;
+            tank.transactions(() -> new TankTransactions(tank)).updateSnapshots(transaction);
+            int moved = tank.fill(resource.getFluid(), mb, be.getTier(), false);
+            transaction.addOuterCloseCallback(result -> {
+                if (result.wasCommitted()) be.syncToClients();
+            });
+            return moved * 81L;
         }
 
         @Override
@@ -196,16 +215,13 @@ public class ThoroughEnderStorageFabric implements ModInitializer {
             if (tank == null || resource.isBlank() || maxAmount <= 0) return 0;
             int mb = (int) Math.min(Integer.MAX_VALUE, maxAmount / 81L);
             if (mb <= 0) return 0;
-            int sim = tank.drain(resource.getFluid(), mb, true);
-            if (sim > 0) {
-                transaction.addCloseCallback((t, result) -> {
-                    if (result.wasCommitted()) {
-                        tank.drain(resource.getFluid(), sim, false);
-                        be.syncToClients();
-                    }
-                });
-            }
-            return sim * 81L;
+            if (tank.drain(resource.getFluid(), mb, true) <= 0) return 0;
+            tank.transactions(() -> new TankTransactions(tank)).updateSnapshots(transaction);
+            int moved = tank.drain(resource.getFluid(), mb, false);
+            transaction.addOuterCloseCallback(result -> {
+                if (result.wasCommitted()) be.syncToClients();
+            });
+            return moved * 81L;
         }
 
         @Override

@@ -14,9 +14,24 @@ public final class FrequencyFluidTank {
     private final Runnable markDirty;
     private Fluid fluid = Fluids.EMPTY;
     private int amount = 0;
+    private Object transactions;
 
     public FrequencyFluidTank(Runnable markDirty) {
         this.markDirty = markDirty;
+    }
+
+    /** The loader's own transaction record for this tank: one per tank, however many blocks share it. */
+    @SuppressWarnings("unchecked")
+    public <T> T transactions(java.util.function.Supplier<T> create) {
+        if (transactions == null) transactions = create.get();
+        return (T) transactions;
+    }
+
+    /** Puts back an earlier content, when a transfer is called off. */
+    public void restore(Fluid fluid, int amount) {
+        this.fluid = amount <= 0 ? Fluids.EMPTY : fluid;
+        this.amount = Math.max(0, amount);
+        markDirty.run();
     }
 
     public Fluid getFluid() {

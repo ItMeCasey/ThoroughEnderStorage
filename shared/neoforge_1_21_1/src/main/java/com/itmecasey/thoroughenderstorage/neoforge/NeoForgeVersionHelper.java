@@ -65,6 +65,10 @@ public final class NeoForgeVersionHelper {
     public static void register(IEventBus modBus) {
         modBus.addListener(NeoForgeVersionHelper::registerScreens);
         modBus.addListener(NeoForgeVersionHelper::registerRenderers);
+        if (isClient()) {
+            modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
+                    ModRegistry.BAG_ITEMS.values().forEach(bag -> e.register(com.itmecasey.thoroughenderstorage.v1_21_1.BagTint1211::color, bag.get())));
+        }
         modBus.addListener(NeoForgeVersionHelper::registerCapabilities);
         NeoForge.EVENT_BUS.addListener(NeoForgeVersionHelper::onItemPickup);
     }

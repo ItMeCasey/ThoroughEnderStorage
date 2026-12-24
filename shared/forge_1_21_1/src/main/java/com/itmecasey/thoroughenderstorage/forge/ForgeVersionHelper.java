@@ -110,6 +110,8 @@ public final class ForgeVersionHelper {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             bus.addListener(ForgeVersionHelper::onClientSetup);
             bus.addListener(ForgeVersionHelper::onRegisterRenderers);
+            bus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) ->
+                    ModRegistry.BAG_ITEMS.values().forEach(bag -> e.register(com.itmecasey.thoroughenderstorage.v1_21_1.BagTint1211::color, bag.get())));
         }
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ForgeVersionHelper::onAttachBlockEntityCaps);
         MinecraftForge.EVENT_BUS.addListener(ForgeVersionHelper::onItemPickup);
