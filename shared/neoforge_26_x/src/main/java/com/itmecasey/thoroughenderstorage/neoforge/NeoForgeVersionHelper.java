@@ -205,8 +205,10 @@ public final class NeoForgeVersionHelper {
 
         @Override
         protected void onRootCommit(FluidSnap originalState) {
-            changed.forEach(EnderTankBlockEntity::syncToClients);
+            // a block next to a tank may move fluid again while the tank tells it about the change
+            var tanks = java.util.List.copyOf(changed);
             changed.clear();
+            tanks.forEach(EnderTankBlockEntity::syncToClients);
         }
     }
 

@@ -13,7 +13,7 @@
 
 ## Features
 
-- **5 Upgradeable Tiers:** Basic (27 slots / 16 B), Copper (54 slots / 32 B), Iron (81 slots / 64 B), Gold (108 slots / 128 B), and Diamond / Ultimate (162 slots / 256 B). Upgrade placed blocks in-place without losing contents, scope, or color code.
+- **5 Upgradeable Tiers:** Basic (27 slots / 16 B), Copper (54 slots / 32 B), Iron (81 slots / 64 B), Gold (108 slots / 128 B), and Diamond / Ultimate (135 slots / 256 B). Upgrade placed blocks in-place without losing contents, scope, or color code.
 - **3-Color Frequency Codes:** 4,096 unique channels (`16 × 16 × 16`) per scope and tier, rendered directly on chest/tank latches and in GUIs.
 - **Access Scopes:** `Public`, `Personal`, and `Team` (vanilla scoreboard teams + FTB Teams support).
 - **Any-Fluid Ender Tanks:** Accepts any vanilla or modded fluid with live rendered fluid levels using the fluid's own texture and tint.

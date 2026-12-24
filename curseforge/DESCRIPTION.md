@@ -8,7 +8,7 @@ Set a three-color code and everything with the same code shares its contents, ac
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/ThoroughEnderStorage/main/branding/banners/h_features.png)
 
-- **Ender chests** in five tiers, from 27 slots to 162.
+- **Ender chests** in five tiers, from 27 slots to 135.
 - **Ender tanks** that hold any fluid.
 - **Ender bags** that open their chest from anywhere and can pick items up straight into it.
 - **Public, Personal or Team** access.
